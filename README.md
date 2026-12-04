@@ -92,8 +92,7 @@ explained, tested in mms and logged on Trello by the team.
 ---
 
 
-
-## M2 - 3D chassis (tag M2)
+## M2 - 3D chassis (tag `M2`)
 
 Our chassis is designed from scratch in Onshape, about 10 x 11 cm so the robot can turn inside the 16.8 cm corridor, and printed in PLA.
 
