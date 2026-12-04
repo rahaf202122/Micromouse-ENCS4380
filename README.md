@@ -125,7 +125,13 @@ Computed in Onshape (mass properties, PLA 1.24 g/cm3). For the chassis alone, th
 ### Bill of materials
 About 380 NIS paid (about 408 NIS with three estimated items), roughly $130 in total, under the $200 limit (see the parts file, section 5).
 
-
+### M2 submission links
+- **Git repository:** https://github.com/rahaf202122/Micromouse-ENCS4380
+- **Git tag:** `M2`
+- **CAD (Onshape, version "V1 - M2 final"):** https://cad.onshape.com/documents/ba38378e59dc0428abdb1bb8/v/d1ca0911d7cb907f83306d51
+- **Trello board (list "M2"):** https://trello.com/b/pUZjuA6m/encs4380-t12-mar3ee
+- **Main M2 card:** https://trello.com/c/y07CeUmY
+- **Files:** dimensioned drawing (PDF), parts measurements, mass budget and BOM (Word). Both are in this repository.
 
 ## Team T12
 
