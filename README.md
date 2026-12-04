@@ -88,6 +88,46 @@ AI use: Claude was used as a tutor (explaining concepts and reviewing code) and 
 write and merge parts of the solver, with the instructor's approval. Every function was
 explained, tested in mms and logged on Trello by the team.
 
+
+---
+
+
+
+## M2 - 3D chassis (tag M2)
+
+Our chassis is designed from scratch in Onshape, about 10 x 11 cm so the robot can turn inside the 16.8 cm corridor, and printed in PLA.
+
+### CAD (Onshape, with full version history)
+- Document: https://cad.onshape.com/documents/ba38378e59dc0428abdb1bb8/w/28595387b292d96d0a47c6dc
+- Final version "V1 - M2 final": https://cad.onshape.com/documents/ba38378e59dc0428abdb1bb8/v/d1ca0911d7cb907f83306d51
+
+### Files
+- **T12_MAR3EE_Lower_Chassis.stl**: lower plate, 100 x 110 x 3 mm
+- **T12_MAR3EE_Upper_Deck.stl**: upper deck
+- **MAR3EE_Lower_Chassis_Drawing.pdf**: dimensioned drawing of the lower plate
+- **T12_MAR3EE_M2_Parts_Measurements.docx**: part measurements, mass budget and bill of materials
+- **mass_properties.png**: mass properties and centre of mass from Onshape
+
+### Design summary
+- Footprint 100 x 110 mm. Wheel cutouts 48 mm long, waist 68 mm.
+- Standoff holes 5 mm diameter at 88 x 98 mm (M3 x 45 mm nylon spacers hold the upper deck).
+- Ball caster holes 3.2 mm, 22 mm apart. IMU holes 3 mm, 16 mm apart.
+- Four motor-bracket holes at 38 x 19 mm. Power switch opening 13.5 x 8.5 mm.
+- Wheelbase (axle to caster mount) about 38 mm.
+
+### Centre of mass
+Computed in Onshape (mass properties, PLA 1.24 g/cm3). For the chassis alone, the centre of mass is about on the wheel axle line, at a height of about 27.5 mm. We will check it on the finished robot with a balance test after printing.
+
+### Mass budget
+- Purchased parts on the robot: 263 g (see the parts file, section 4).
+- Printed body, screws and nuts are added after weighing.
+- Lower plate: about 34 g (27,690 mm3 x 1.24 g/cm3).
+
+### Bill of materials
+About 380 NIS paid (about 408 NIS with three estimated items), roughly $130 in total, under the $200 limit (see the parts file, section 5).
+
+
+
 ## Team T12
 
 - Sewar Masri
