@@ -90,7 +90,7 @@ explained, tested in mms and logged on Trello by the team.
 
 ## Team T12
 
-- Name 1
-- Name 2
-- Name 3
-- Name 4
+- Sewar Masri
+- Samar Humidan
+- Yasmeen Mousa
+- Rahaf Salahat
