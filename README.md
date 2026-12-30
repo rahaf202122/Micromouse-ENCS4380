@@ -140,6 +140,7 @@ The schematic was drawn in KiCad 10. After the first version, the robot hardware
 - **hardware/M3_update_ESP32-S3/**: updated schematic for the final robot (KiCad files and PDF)
 - **hardware/T12_MAR3EE_M3.kicad_sch** and **.pdf**: first version, based on the ESP32 DevKit
 - **hardware/MAR3EE – M3 Pin Table & Design Notes (Team T12).pdf**: pin table and design notes for the first version
+-  **hardware/M3_update_ESP32-S3/T12_MAR3EE_M3_Pin_Table_UPDATED.pdf**: updated pin table and design notes for the final robot
 
 ### What changed from the first version
 - **Controller:** ESP32 DevKit replaced with an ESP32-S3 CAM on an expansion board.
