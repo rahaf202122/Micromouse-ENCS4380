@@ -144,6 +144,7 @@ The schematic was drawn in KiCad 10. After the first version, the robot hardware
 ### What changed from the first version
 - **Controller:** ESP32 DevKit replaced with an ESP32-S3 CAM on an expansion board.
 - **Power:** 9V rechargeable battery with an LM2596 buck converter set to about 3.3V, replacing the 18650 batteries and boost module.
+- - **Motor driver:** DRV8833 is powered from the 3.3V output of the LM2596 (its supply range is 2.7V to 10.8V).
 - **Sensors:** an I2C Expansion Board now distributes power, SDA and SCL to the sensors.
 - **Removed:** buzzer, LED, push buttons, and the external resistors and capacitors.
 
