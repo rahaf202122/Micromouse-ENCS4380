@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MAR3EE")(type "KiCad")(uri "${KIPRJMOD}/MAR3EE.kicad_sym")(options "")(descr "MAR3EE modules"))
+)
