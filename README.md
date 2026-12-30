@@ -132,7 +132,45 @@ About 380 NIS paid (about 408 NIS with three estimated items), roughly $130 in t
 - **Trello board (list "M2"):** https://trello.com/b/pUZjuA6m/encs4380-t12-mar3ee
 - **Main M2 card:** https://trello.com/c/y07CeUmY
 - **Files:** dimensioned drawing (PDF), parts measurements, mass budget and BOM (Word). Both are in this repository.
+## M3 - Schematic
 
+The schematic was drawn in KiCad 10. After the first version, the robot hardware changed, so we made an updated schematic that matches the final robot. Both versions are kept in the repository.
+
+### Files
+- **hardware/M3_update_ESP32-S3/**: updated schematic for the final robot (KiCad files and PDF)
+- **hardware/T12_MAR3EE_M3.kicad_sch** and **.pdf**: first version, based on the ESP32 DevKit
+- **hardware/MAR3EE – M3 Pin Table & Design Notes (Team T12).pdf**: pin table and design notes for the first version
+
+### What changed from the first version
+- **Controller:** ESP32 DevKit replaced with an ESP32-S3 CAM on an expansion board.
+- **Power:** 9V rechargeable battery with an LM2596 buck converter set to about 3.3V, replacing the 18650 batteries and boost module.
+- **Sensors:** an I2C Expansion Board now distributes power, SDA and SCL to the sensors.
+- **Removed:** buzzer, LED, push buttons, and the external resistors and capacitors.
+
+### Pin table (final robot)
+
+| Signal | GPIO |
+| --- | --- |
+| I2C SDA | 8 |
+| I2C SCL | 9 |
+| ToF left XSHUT | 4 |
+| ToF front XSHUT | 5 |
+| ToF right XSHUT | 6 |
+| Right motor (DRV8833 IN1, IN2) | 10, 11 |
+| Left motor (DRV8833 IN3, IN4) | 12, 13 |
+| Left encoder (C1, C2) | 15, 16 |
+| Right encoder (C1, C2) | 17, 18 |
+
+### Design notes
+- The three VL53L0X sensors share the same default I2C address (0x29). Each one has its own XSHUT pin, so they can be started one at a time and given different addresses.
+- The MPU-6050 uses address 0x68, so it does not conflict with the ToF sensors.
+- The encoder inputs use the internal pull-ups of the ESP32-S3.
+
+### Electrical rules check
+The updated schematic passes the KiCad ERC with 0 errors and 7 warnings.
+
+
+---
 ## Team T12
 
 - Sewar Masri
