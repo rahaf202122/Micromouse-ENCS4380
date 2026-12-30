@@ -172,84 +172,56 @@ The updated schematic passes the KiCad ERC with 0 errors and 7 warnings.
 
 
 
-## M4 – Encoders & Wheel Odometry
+## M4 – Encoders
 
-**Objective:** Implement and test wheel encoders to measure the distance traveled by each wheel, determine movement direction, control the robot's travel distance, and estimate its position and heading.
+The objective of this milestone was to measure wheel movement using the encoders and use the measurements for accurate robot positioning.
 
-During M4, we worked on integrating the wheel encoders with the ESP32-S3 and performed multiple practical tests on the MAR3EE robot.
+### 1. Encoder Signals and Direction
 
-### 1. Encoder Signal Reading (T1)
+- Created `M4_T1_encoder_states.ino` to read the two channels of both wheel encoders.
+- Printed encoder state changes to the Serial Monitor while rotating the wheels manually.
+- Used the readings to observe the encoder signal changes and direction.
 
-- Connected and read both encoder channels for the left and right motors.
-- Used GPIO 15 and 16 for the left encoder (E1), and GPIO 17 and 18 for the right encoder (E2).
-- Implemented a program to monitor the two-bit encoder states through the Serial Monitor.
-- Observed encoder state transitions while rotating the wheels manually to understand their signals and direction.
+### 2. Encoder Counting: GPIO Interrupts and PCNT
 
-### 2. Encoder-Based Movement – 18 cm (T2)
+- Implemented encoder counting using GPIO interrupts.
+- Created `M4_T5_test.ino` to compare GPIO interrupt counts with the ESP32 hardware pulse counter (PCNT).
+- Tested the counters at different PWM values.
+- Created `M4_T5_print.ino` to display the stored comparison results, including the count differences.
 
-- Implemented GPIO interrupt-based tick counting using `IRAM_ATTR` interrupt handlers and `volatile` counters.
-- Used encoder feedback to control the robot's movement over a target distance of 180 mm (one maze cell).
-- Added left and right motor speed correction to reduce differences between the two wheels.
-- Tested the movement repeatedly and stored up to five test runs in ESP32 flash memory using Preferences.
+### 3. Ticks per Millimeter and Distance Measurement
 
-### 3. Long-Distance Movement – 1 Meter (T3)
+- Created `M4_T3_drive_1m.ino` to test encoder-based movement over a 1-meter distance.
+- Created `M4_T2_drive_18cm.ino` to test movement over one cell (180 mm).
+- Stored movement results to support repeated testing and calibration.
 
-- Extended the encoder-based movement test to a 1-meter distance.
-- Used the calibrated ticks-per-millimeter value to estimate the required encoder counts.
-- Applied speed reduction near the target distance to improve stopping accuracy.
-- Repeated the movement tests to observe the robot's behavior over a longer distance.
+### 4. Wheel Speed vs. PWM
 
-### 4. Interrupt vs Hardware PCNT Comparison (T5)
+The milestone requires measuring and plotting wheel speed against PWM for both motors, identifying the dead zone, and comparing the left and right motors. This task still needs its calibration results and plot to be documented in the repository.
 
-- Implemented two encoder counting methods:
-  - GPIO Interrupt Service Routines (ISR).
-  - ESP32 hardware Pulse Counter (PCNT).
-- Compared the counts obtained from both methods for the left and right encoders.
-- Tested six different PWM levels: 50, 80, 110, 140, 155, and 165.
-- Stored the comparison results and implemented a separate program to print the results as a CSV-style table.
+### 5. Odometry
 
-### 5. Odometry – Position and Heading (T6)
-
-- Implemented an odometry system to estimate the robot's position (X, Y) and heading.
+- Created `M4_T6_odometry.ino` to estimate the robot's position and heading.
 - Used encoder readings to calculate forward displacement.
-- Integrated the MPU6050 gyroscope to estimate heading changes.
+- Used the MPU6050 gyroscope to estimate heading.
 - Printed the calculated position and heading through the Serial Monitor.
-- Tested the position tracking by manually moving the robot.
 
-### 6. Practical Robot Testing and Improvements
+### Practical Testing
 
-We performed several practical experiments with the assembled robot to evaluate encoder-based movement under different conditions.
+The robot was tested at different movement distances and PWM speed settings. These tests helped us observe the motors' behavior and work on improving movement consistency and encoder-based distance measurement.
 
-During testing, we:
-- Tried different movement distances, including 180 mm and 1 meter.
-- Experimented with different PWM speed values.
-- Observed differences between the left and right motor speeds.
-- Adjusted motor speed correction and braking behavior.
-- Repeated movement tests to evaluate distance accuracy and stopping consistency.
-- Used the collected encoder readings to refine the calibration values.
+### M4 Source Files
 
-These experiments helped us understand the effect of motor speed differences, encoder readings, and stopping behavior on the robot's movement accuracy.
-
-### 7. M4 Source Code Files
-
-The repository currently contains six main M4 test programs:
-
-| File | Description |
+| File | Purpose |
 |---|---|
-| `M4_T1_encoder_states.ino` | Encoder signal and state reading |
+| `M4_T1_encoder_states.ino` | Encoder signal-state reading |
 | `M4_T2_drive_18cm.ino` | Encoder-based 180 mm movement |
-| `M4_T3_drive_1m.ino` | Encoder-based 1-meter movement |
-| `M4_T5_test.ino` | GPIO ISR vs hardware PCNT comparison |
-| `M4_T5_print.ino` | Printing encoder comparison results |
+| `M4_T3_drive_1m.ino` | Encoder-based 1 m movement |
+| `M4_T5_test.ino` | GPIO Interrupt vs. PCNT testing |
+| `M4_T5_print.ino` | Printing encoder count comparison results |
 | `M4_T6_odometry.ino` | Position and heading estimation |
 
-### Current Progress
-
-M4 provided the foundation for encoder-based movement and odometry in MAR3EE. We implemented the main encoder-reading and counting methods, tested different movement distances and motor speeds, and worked on improving synchronization between the two wheels.
-
-Further calibration and repeated accuracy testing are still needed to ensure that the robot consistently travels one 180 mm cell and stops within the required ±5 mm tolerance for five consecutive runs.
-
-**Repository:** [Micromouse-ENCS4380 – Team T12](https://github.com/rahaf202122/Micromouse-ENCS4380)
+**Remaining documentation:** The M4 submission also requires a calibration table, a wheel-speed-vs-PWM plot, and the interrupt-vs-PCNT comparison. The corresponding results should be added when available.
 ---
 ## Team T12
 
